@@ -5,7 +5,7 @@
 #include <stdbool.h>
 
 #define PARTICLE_RADIUS_MIN 5
-#define PATICLE_ARRAY_MAX 10
+#define PARTICLE_ARRAY_MAX 10
 #define CHARGE_RADIUS_MIN 15
 #define CHARGE_SCALE_FACTOR 5
 #define CHARGE_ARRAY_MAX 4
@@ -31,7 +31,7 @@ typedef struct Charge {
 } Charge;
 
 bool doAnimate = true;
-Particle particleArray[PATICLE_ARRAY_MAX];
+Particle particleArray[PARTICLE_ARRAY_MAX];
 int particleArrayCapacity = sizeof(particleArray) / sizeof(particleArray[0]);
 int particleCount;
 
@@ -68,7 +68,7 @@ Vector2 E_at(Vector2 p) {
 }
 
 void particle_add(Vector2 pos, float q) {
-    if (particleCount >= PATICLE_ARRAY_MAX) return;
+    if (particleCount >= PARTICLE_ARRAY_MAX) return;
     particleArray[particleCount++] = (Particle){.pos = pos, .q = q};
 }
 void particle_update(Particle *p, float dt) {
